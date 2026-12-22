@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>イイブン！ 賛否も二択も即席ディベート</title>
 <meta name="description" content="「賛成か反対か」と「究極の二択」。マッチした瞬間、お題と立場が決まる。制限時間内に文字だけで言い合って、ジャッジが勝敗を決めるディベートサイト。">
 <meta property="og:title" content="イイブン！ 賛否も二択も即席ディベート">
@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15151a);--ink:light-dark(#15151a,#f6f4ef);--sub:light-dark(#5c5c66,#aeaeb8);--line:light-dark(#dedee4,#34343e);--pro:#e23a1f;--con:#1a3fd0;--hot:#ffdc1f;--dis:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{word-break:auto-phrase;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
@@ -61,7 +61,7 @@ footer{padding:16px max(16px,5vw) 32px;color:var(--sub);font-size:14px;max-width
 .busy{position:sticky;top:0;z-index:8;background:#15151a;color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:15px}
 .tok{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:14px auto 0;font-weight:900}
 .tok b{font:400 21px/1 var(--dis);display:inline-flex;align-items:center;gap:8px}
-.coin{width:28px;height:28px;border-radius:50%;background:var(--hot);box-shadow:inset 0 0 0 3px #15151a,inset 0 0 0 5px var(--hot),inset 0 0 0 6px #15151a}
+.coin{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hot);box-shadow:inset 0 0 0 3px #15151a,inset 0 0 0 5px var(--hot),inset 0 0 0 6px #15151a}
 .tok button{min-height:44px;padding:6px 14px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .go small{display:block;font-size:13px;font-weight:700;line-height:1.3}
 .ad{max-width:728px;margin:0 auto;padding:0 16px 24px}.ad>small{display:block;color:var(--sub);font-size:13px}
@@ -76,8 +76,61 @@ footer{padding:16px max(16px,5vw) 32px;color:var(--sub);font-size:14px;max-width
 .seats{display:flex;justify-content:center;gap:12px;margin:4px 0 14px}
 .seats i{font-style:normal;font-weight:700;font-size:14px;width:92px;padding:10px 4px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line);color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seats i.on{background:var(--hot);color:#15151a;box-shadow:none}
+.tabs,#shClose,#shOk{display:none}
+section>.pane+.pane{margin-top:36px}
+@media(max-width:819px){
+#room #clock{font-size:clamp(22px,6.6vw,30px);padding:8px 8px 9px;min-width:2.9em}#room #panel{padding:12px 16px}#room #panel h2{font-size:clamp(22px,6.4vw,30px)}#room .vs{gap:8px;padding:10px 12px}
+#home{height:100%;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+#demo{padding:4px 12px;font-size:12px}
+.stage{flex:1 0 auto;display:grid;align-content:center;padding:12px 16px}
+.stage>div{width:100%}
+h1{font-size:clamp(42px,min(14.5vw,9dvh),76px)}
+.stage p{margin:4px auto min(2dvh,16px);font-size:clamp(12px,3.6vw,14px);line-height:1.5}
+.stage input,.tok button{min-height:44px}
+.go{gap:10px;margin-top:10px}.go button{min-height:58px;padding:6px;font-size:18px}.go small{font-size:12px}
+.tok{margin-top:10px;gap:6px 12px;flex-wrap:nowrap}.tok b{font-size:17px;white-space:nowrap}.tok button{font-size:14px;padding:4px 12px}
+#bBot{margin-top:8px;min-height:40px;padding:4px 14px;font-size:14px}
+.kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 16px 12px}
+.kinds h2{font-size:17px}.kinds p{margin:2px 0 6px;font-size:13px;line-height:18px;height:36px;min-height:0;overflow:hidden}
+.pair b{height:42px;min-height:0;padding:2px 4px;font-size:12px;line-height:1.2;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#15151a}
+.tabs button{border-radius:0;background:none;color:#fff;font-size:14px;padding:4px;min-height:48px}.tabs button+button{border-left:1px solid #44444e}
+.ad{width:100%;padding:4px 16px max(8px,env(safe-area-inset-bottom))}.ad>small{font-size:11px;line-height:16px}
+.house{height:56px;gap:10px}.house img{width:106px}.house b{font-size:14px}.house span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.house>div{flex:1}
+#home>footer{display:none}
+.wrap,.wrap .pane{display:none}
+.wrap.open{display:block;position:fixed;inset:0;z-index:7;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:16px 16px max(24px,env(safe-area-inset-bottom))}
+.wrap.open .pane.on{display:block;margin:0;padding-top:8px}
+#shClose{display:block;position:sticky;top:0;margin-left:auto;z-index:1;background:var(--bg);min-height:44px;padding:4px 18px}
+#shOk{display:block;width:100%;margin-top:18px}
+}
+@media(max-width:819px) and (max-height:600px){.stage p{display:none}.stage input{margin-top:8px}.kinds p{display:none}.kinds h2{font-size:15px;margin-bottom:4px}}
+@media(max-width:819px) and (max-height:480px){.kinds{display:none}}
+
+.av{display:block;border-radius:50%;flex:none}
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;max-width:560px;margin:auto;align-items:center}
+.me>button{padding:0;min-height:0;background:none;border-radius:50%;box-shadow:0 0 0 3px #fff;position:relative}
+.me>button::after{content:"編集";position:absolute;left:50%;bottom:-6px;translate:-50% 0;background:#15151a;color:#fff;font-size:11px;line-height:16px;padding:0 6px;border-radius:8px;white-space:nowrap}
+#prof{width:min(420px,94vw);max-width:none;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+#prof div,#prof p{display:block;margin:0}#prof label{margin-top:10px}
+#prof .hd{display:flex;gap:14px;align-items:center;justify-content:flex-start}
+#prof .pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+#prof .pk button{padding:0;min-height:44px;background:none;display:grid;place-items:center;border-radius:8px}#prof .pk [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#prof .pk i{width:34px;height:34px;border-radius:50%}
+#prof .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;text-align:center;border-block:2px solid var(--line);padding:8px 0}
+.st b{display:block;font:400 22px/1.2 var(--dis)}.st span{font-size:13px;color:var(--sub)}
+#prof .ac{display:flex;gap:10px;margin-top:16px}#prof .ac button{flex:1}
+.pl{display:flex;gap:8px;align-items:center;margin-top:3px}.pl>div{flex:0 1 auto}
+.vs>div:last-child .pl{flex-direction:row-reverse}
+.vs span{line-height:1.35}.vs .pl small{display:block;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap}
+.fire{font-style:normal;display:inline-block;background:var(--hot);color:#15151a;border-radius:4px;font-weight:900;font-size:12px;line-height:18px;padding:0 6px;white-space:nowrap}
+.pl .av{position:relative;overflow:visible}.pl .av.my{box-shadow:0 0 0 3px var(--hot)}.pl .av.my::after{content:"あなた";position:absolute;left:50%;bottom:-7px;translate:-50% 0;background:var(--hot);color:#15151a;border-radius:4px;font-size:10px;font-weight:900;line-height:14px;padding:0 3px;white-space:nowrap}
+.vs .pl{min-height:46px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto 14px}
+.duel>div{color:#fff;background:var(--pro);border-radius:8px;padding:12px 8px;display:grid;justify-items:center;gap:3px;align-content:start}.duel>div+div{background:var(--con)}
+.duel b{font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duel p{margin:2px 0 0!important;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
 /* 待機 */
-#wait{min-height:100%;display:grid;place-content:center;text-align:center;gap:20px;padding:24px;color:#fff;background:linear-gradient(105deg,var(--pro) 50%,var(--con) 50.1%)}
+#wait{min-height:100%;min-height:100dvh;display:grid;place-content:center;text-align:center;gap:20px;padding:24px;color:#fff;background:linear-gradient(105deg,var(--pro) 50%,var(--con) 50.1%)}
 #wait h2{font-size:clamp(28px,7vw,48px);margin:0}
 #wait button{justify-self:center}
 .dots{display:flex;justify-content:center;gap:14px}.dots i{width:20px;height:20px;border-radius:50%;background:var(--hot);animation:hop .9s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
@@ -131,9 +184,9 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white
     <div>
       <h1>イイブン！</h1>
       <p>どっちの言い分が勝つ？ お題と立場は一瞬で決まる。<br>制限時間いっぱい、文字だけで言い合おう。</p>
-      <input id="name" maxlength="12" placeholder="ニックネーム（本名はNG）" aria-label="ニックネーム" autocomplete="off">
-      <div class="go"><button id="bPlay">ディベートする<small>トークンを1枚使う</small></button><button id="bJudge">ジャッジする<small>投票でトークン1枚もらえる</small></button></div>
-      <div class="tok"><b><span class="coin" aria-hidden="true"></span>トークン<span id="tokN">…</span></b><button id="bAd">動画広告を見て1枚もらう</button></div>
+      <div class="me"><button id="bProf" aria-label="プロフィールを編集"></button><input id="name" maxlength="12" placeholder="ニックネーム（本名はNG）" aria-label="ニックネーム" autocomplete="off"></div>
+      <div class="go"><button id="bPlay">ディベートする<small id="cost">トークンを1枚使う</small></button><button id="bJudge">ジャッジする<small>投票で1枚もらえる</small></button></div>
+      <div class="tok"><b><span class="coin" aria-hidden="true"></span>トークン<span id="tokN">…</span></b><button id="bAd">動画広告で＋1枚</button></div>
       <button id="bBot" class="sub" hidden>ボット相手に流れを試す</button>
     </div>
   </section>
@@ -141,11 +194,13 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white
     <div><h2>賛成か反対か</h2><p id="k1q">エスカレーターは歩かず立つべきだ</p><div class="pair"><b>賛成</b><b>反対</b></div></div>
     <div><h2>究極の二択</h2><p id="k2q">無人島に持っていくなら？</p><div class="pair"><b id="k2a">ナイフ</b><b id="k2b">ライター</b></div></div>
   </section>
-  <div class="wrap">
+  <nav class="tabs" aria-label="メニュー"><button data-s="sLive">試合一覧<span id="liveN"></span></button><button data-s="sFriend">友だちと遊ぶ</button><button data-s="sHow">あそびかた</button></nav>
+  <div class="wrap" id="sheet">
+    <button class="sub" id="shClose">閉じる</button>
     <section>
-      <h2>いま行われている試合</h2>
+      <div class="pane" id="sLive"><h2>いま行われている試合</h2>
       <div class="live" id="live"></div>
-      <h2 style="margin-top:36px">友だちと遊ぶ</h2>
+      </div><div class="pane" id="sFriend"><h2>友だちと遊ぶ</h2>
       <p class="note">同じ合言葉を入れた人だけでマッチします。トークンは使わず、増えもしません。空欄なら全国ランダム。</p>
       <label for="pass">合言葉</label><input id="pass" maxlength="20" autocomplete="off">
       <div id="opts" hidden>
@@ -154,8 +209,9 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white
         <label for="ownA">二択にするなら、選択肢を2つ</label><div style="display:flex;gap:8px"><input id="ownA" maxlength="12" placeholder="例：ナイフ" autocomplete="off"><input id="ownB" maxlength="12" placeholder="例：ライター" aria-label="選択肢の2つ目" autocomplete="off"></div>
         <p class="note" style="margin-top:8px">時間とお題は、先に待っていた人の設定になります。</p>
       </div>
+      <button id="shOk">決定</button></div>
     </section>
-    <section>
+    <section class="pane" id="sHow">
       <h2>あそびかた</h2>
       <ol>
         <li>2人がマッチすると、お題と立場がランダムで決まる。「賛成か反対か」と「究極の二択」の2種類</li>
@@ -170,10 +226,12 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white
       <h2 style="margin-top:36px">おやくそく</h2>
       <p class="note" style="font-size:16px">反論するのは意見に対してだけ。悪口や、本名・住所・連絡先などの書き込みは禁止です。立場はランダムなので、本人の本当の考えとはかぎりません。</p>
       <p id="rec" style="font-weight:900"></p>
+      <p class="note">戦績に入るのはランダムマッチだけ。途中で退出すると負けになります。</p>
+      <button id="bBug" class="sub" hidden>バグを報告する</button>
     </section>
   </div>
   <aside class="ad" id="ad" aria-label="広告"></aside>
-  <footer><button id="bBug" class="sub" hidden>バグを報告する</button></footer>
+  <footer></footer>
 </main>
 
 <main id="wait" hidden>
@@ -183,13 +241,21 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white
 </main>
 
 <main id="room" hidden>
-  <div class="top"><div class="vs"><div><b id="lPro"></b><span id="nPro"></span></div><div id="clock" role="timer">0:00</div><div><b id="lCon"></b><span id="nCon"></span></div></div></div>
+  <div class="top"><div class="vs"><div><b id="lPro"></b><span id="mPro"></span><div class="pl" id="nPro"></div></div><div id="clock" role="timer">0:00</div><div><b id="lCon"></b><span id="mCon"></span><div class="pl" id="nCon"></div></div></div></div>
   <div class="odai"><small id="kind"></small><span id="odai"></span></div>
   <div class="bar"><span id="stat"></span><div><button id="bReport">通報</button><button id="bLeave">退出</button></div></div>
   <div class="mid" id="mid"><div id="log" role="log" aria-live="polite"></div><div id="panel"></div></div>
   <form id="form"><input id="msg" maxlength="200" autocomplete="off" aria-label="メッセージ" enterkeyhint="send"><button id="bSend">送信</button></form>
 </main>
 
+<dialog id="prof">
+  <div class="hd"><span id="pAv"></span><div><h2 style="margin:0">プロフィール</h2><span id="pRec"></span></div></div>
+  <div class="pk" id="pF" aria-label="顔"></div><div class="pk" id="pC" aria-label="色"></div>
+  <label for="pName">ニックネーム（本名はNG）</label><input id="pName" maxlength="12" autocomplete="off">
+  <label for="pMsg">ひとこと（20文字まで）</label><input id="pMsg" maxlength="20" placeholder="例：カレーの話なら負けない" autocomplete="off">
+  <div class="st" id="pSt"></div>
+  <div class="ac"><button class="sub" id="pNo">閉じる</button><button id="pOk">保存</button></div>
+</dialog>
 <dialog id="video"><div class="scr" id="vScr"></div><div class="ft"><span id="vLeft"></span><button id="vClose" class="sub">やめる</button></div></dialog>
 <dialog id="dlg"><p id="dText"></p><div><button id="dNo" class="sub">やめる</button><button id="dYes">OK</button></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -511,7 +577,8 @@ function localDb() {
   const fill = v => v && typeof v === "object" ? (v[".sv"] ? Date.now() : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))) : v;
   const put = (t, p, v) => { const ks = p.split("/"), l = ks.pop(); let o = t; for (const k of ks) o = o[k] ??= {}; v === null ? delete o[l] : o[l] = fill(v); };
   const fire = () => { const t = load(); for (const s of [...subs]) { const v = JSON.stringify(at(t, s.p)); if (v !== s.last) { s.last = v; s.f(JSON.parse(v)); } } };
-  const update = async o => { const t = load(); for (const p in o) put(t, p, o[p]); save(t); queueMicrotask(fire); };
+  const lock = f => navigator.locks ? navigator.locks.request(K, async () => { f(); await new Promise(z => setTimeout(z, 30)); }) : f();   // タブ同士の書きこみがぶつからないように
+  const update = async o => { await lock(() => { const t = load(); for (const p in o) put(t, p, o[p]); save(t); }); queueMicrotask(fire); };
   addEventListener("storage", e => e.key === K && fire());
   addEventListener("pagehide", () => { const t = load(); gone.forEach(p => put(t, p, null)); save(t); });
   let uid = store("uid", undefined, sessionStorage); if (!uid) { uid = rid(); store("uid", uid, sessionStorage); }
@@ -528,7 +595,7 @@ function localDb() {
 let db, me, demo = false;
 let G = null;                // 参加中の試合 { id, key, r, role, ... }
 let stopWait = null, liveOff = null, liveKey = "", live = {};
-const show = v => { for (const i of ["home", "wait", "room"]) $(i).hidden = i !== v; scrollTo(0, 0); };
+const show = v => { sheet(null); for (const i of ["home", "wait", "room"]) $(i).hidden = i !== v; scrollTo(0, 0); };
 const lobby = () => { const p = $("pass").value.trim().normalize("NFKC"); return p ? "p" + hash(p) : "all"; };
 function phase(r, now = db.now()) {
   if (!r?.mt) return ["wait", 0];
@@ -543,7 +610,7 @@ function phase(r, now = db.now()) {
 const myName = () => {
   const n = $("name").value.trim() || "ななし" + (100 + Math.random() * 900 | 0);
   if (bad(n)) { toast("そのニックネームは使えません"); return null; }
-  $("name").value = n; store("name", n); return n;
+  $("name").value = n; store("name", n); if (P && P.name !== n) db.update(own({ name: n })).catch(() => {}); return n;
 };
 function bad(x) {
   const s = x.normalize("NFKC").replace(/\s/g, "");
@@ -565,11 +632,87 @@ function watchTokens() {
   });
 }
 // 試合にひもづくトークンの増減。サーバーのルールが「投票したか」「二重取りでないか」を確かめる
-async function claim(id, kind) {
+async function claim(id, kind, judged) {
   for (let i = 0; i < 3; i++) try {
-    await db.update({ ...tok(kind === "charged" ? -1 : 1), [`tokens/${me}/r`]: id, [`rooms/${id}/${kind}/${me}`]: true }); return true;
+    await db.update({ ...tok(kind === "charged" ? -1 : 1), [`tokens/${me}/r`]: id, [`rooms/${id}/${kind}/${me}`]: true,
+      ...(kind === "charged" ? own({ g: P.g + 1, p: id, s: P.p ? 0 : P.s }) : judged ? own({ j: P.j + 1 }) : {}) }); return true;
   } catch { await new Promise(z => setTimeout(z, 700)); }
   return false;
+}
+
+/* ---------- プロフィールと戦績 ----------
+   w:勝ち d:引き分け g:試合数 s:連勝 b:最高連勝 j:ジャッジ回数 p:まだ結果がついていない試合
+   試合が始まると g が増え、勝ちか引き分けが確定しなければ負けになる（途中で閉じても負け） */
+let P = null;
+const COLS = ["#ffdc1f", "#ff9ec4", "#7fe0c3", "#9cc4ff", "#c9a8ff", "#ffffff"];
+const FACES = [
+  '<circle cx="35" cy="44" r="5"/><circle cx="65" cy="44" r="5"/><path d="M36 62q14 13 28 0" fill="none" stroke-width="5"/>',
+  '<path d="M28 34l16 7M72 34l-16 7" stroke-width="5"/><circle cx="37" cy="48" r="5"/><circle cx="63" cy="48" r="5"/><path d="M38 68q12-9 24 0" fill="none" stroke-width="5"/>',
+  '<path d="M28 46q8-10 16 0M56 46q8-10 16 0" fill="none" stroke-width="5"/><path d="M34 58h32q-3 18-16 18t-16-18z"/>',
+  '<path d="M22 38h56v7q0 11-12 11t-14-11h-4q-2 11-14 11t-12-11z"/><path d="M40 69h20" stroke-width="5"/>',
+  '<path d="M28 45h14M58 45h14" stroke-width="5"/><circle cx="50" cy="67" r="7"/>',
+  '<circle cx="36" cy="46" r="11" fill="none" stroke-width="4"/><circle cx="64" cy="46" r="11" fill="none" stroke-width="4"/><path d="M47 46h6M42 69q9 5 17-2" fill="none" stroke-width="4"/>'];
+function avatar(p, px) {        // 数字だけを使って組み立てる（ほかの人のデータをそのままHTMLにしない）
+  const e = h("span"); e.style.cssText = `width:${px}px;height:${px}px`; e.className = "av"; const f = FACES[p?.f | 0] || FACES[0], c = COLS[p?.c | 0] || COLS[0];
+  e.innerHTML = `<svg viewBox="0 0 100 100" width="${px}" height="${px}" aria-hidden="true" stroke="#15151a" stroke-linecap="round" fill="#15151a"><circle cx="50" cy="50" r="50" fill="${c}" stroke="none"/>${f}</svg>`; return e;
+}
+// room：いま表示している試合。その試合の分はまだ負けに数えない
+const stats = (p, room) => ({ w: p?.w || 0, d: p?.d || 0, l: Math.max(0, (p?.g || 0) - (p?.w || 0) - (p?.d || 0) - (p?.p && p.p === room ? 1 : 0)), s: p?.p && p.p !== room ? 0 : p?.s || 0 });
+const recText = (p, room, short) => { const t = stats(p, room); return `${t.w}勝${t.l}敗${t.d && !short ? t.d + "分" : ""}`; };
+const fire = (p, room) => { const n = stats(p, room).s; return n >= 2 ? h("i", "fire", n + "連勝中") : ""; };
+const own = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [`profiles/${me}/${k}`, v]));
+function watchProfile() {
+  let first = true;
+  db.on("profiles/" + me, v => {
+    if (!v) return db.update({ ["profiles/" + me]: { name: $("name").value.trim() || "ななし" + (100 + Math.random() * 900 | 0), f: Math.random() * 6 | 0, c: Math.random() * 6 | 0, w: 0, d: 0, g: 0, s: 0, b: 0, j: 0 } }).catch(e => console.warn(e));
+    P = v; if (!$("name").value) $("name").value = v.name;
+    $("bProf").replaceChildren(avatar(v, 46)); rec();
+    if (first) { first = false; if (v.p && !store("room", undefined, sessionStorage)) settle(v.p); }
+  });
+}
+function rec() { if (!P) return; $("rec").replaceChildren("あなたの戦績：" + recText(P) + " ", fire(P)); }
+function openProf() {
+  if (!P) return toast("読み込み中です。少し待ってね");
+  let f = P.f, c = P.c; const t = stats(P);
+  const draw = () => {
+    $("pAv").replaceChildren(avatar({ f, c }, 72));
+    $("pF").replaceChildren(...FACES.map((_, i) => { const b = h("button"); b.append(avatar({ f: i, c }, 38)); b.setAttribute("aria-pressed", i === f); b.setAttribute("aria-label", "顔" + (i + 1)); b.onclick = () => { f = i; draw(); }; return b; }));
+    $("pC").replaceChildren(...COLS.map((k, i) => { const b = h("button"), o = h("i"); o.style.cssText = `background:${k};box-shadow:inset 0 0 0 2px #0003`; b.append(o); b.setAttribute("aria-pressed", i === c); b.setAttribute("aria-label", "色" + (i + 1)); b.onclick = () => { c = i; draw(); }; return b; }));
+  };
+  draw(); $("pName").value = $("name").value || P.name; $("pMsg").value = P.msg || "";
+  $("pRec").replaceChildren(recText(P) + " ", fire(P));
+  $("pSt").replaceChildren(...[[t.s, "連勝中"], [P.b, "最高連勝"], [P.j, "ジャッジ回数"]].map(([n, l]) => { const e = h("div"); e.append(h("b", "", n), h("span", "", l)); return e; }));
+  $("pNo").onclick = () => $("prof").close();
+  $("pOk").onclick = async () => {
+    const n = $("pName").value.trim(), m = $("pMsg").value.trim(); if (!n) return toast("ニックネームを入れてね");
+    if (bad(n) || (m && bad(m))) return toast("その言葉は使えません");
+    try { await db.update(own({ name: n, msg: m || null, f, c })); $("name").value = n; store("name", n); $("prof").close(); toast("保存しました"); } catch { toast("保存できませんでした"); }
+  };
+  $("prof").showModal();
+}
+// 勝敗を決めて部屋に書きこみ、自分の戦績に反映する
+async function decide(id, r) {
+  if (r.forfeit) return r.forfeit === r.a.uid ? "b" : "a";
+  let v = {}; for (let i = 0; i < 3; i++) try { v = await db.get("votes/" + id) || {}; break; } catch { await new Promise(z => setTimeout(z, 1000)); }
+  const l = Object.values(v), a = l.filter(x => x === "a").length, b = l.filter(x => x === "b").length;
+  r.count = { a, b }; return a > b ? "a" : b > a ? "b" : "d";
+}
+async function settle(id) {
+  if (P?.p !== id) return;
+  try {
+    let r = await db.get("rooms/" + id), w = null;
+    if (r) {
+      if (phase(r)[0] !== "result") return;
+      if (!r.win) { w = await decide(id, r); await db.update({ [`rooms/${id}/win`]: w }).catch(() => {}); r = await db.get("rooms/" + id) || r; }
+      w = r.win;
+      if (!w) return;
+    }
+    if (P?.p !== id) return;
+    const mine = r && (r.a.uid === me ? "a" : "b");
+    if (w && w === mine) { const n = P.s + 1; await db.update(own({ w: P.w + 1, s: n, b: Math.max(P.b, n), p: null })); }
+    else if (w === "d") await db.update(own({ d: P.d + 1, p: null }));
+    else await db.update(own({ s: 0, p: null }));
+  } catch (e) { console.warn("settle", e.message); }
 }
 
 /* ---------- 広告 ---------- */
@@ -660,7 +803,8 @@ async function play() {
   if (priv && !oa !== !ob) return toast("選択肢は2つとも入れてね");
   if (priv && oa && !own) return toast("お題も入れてね");
   if (priv && own && bad(own)) return toast("そのお題は使えません");
-  if (!priv && T && T.n < 1) {
+  if (!T || !P) return toast("読み込み中です。少し待ってね");
+  if (!priv && T.n < 1) {
     if (adLeft() < 1) return ask("トークンが足りません。\nジャッジをすると1枚もらえます。", "ジャッジする").then(y => y && judge());
     return ask("トークンが足りません。\nジャッジをするか、動画広告を見ると1枚もらえます。", "動画を見る").then(y => y && watchAd());
   }
@@ -746,7 +890,7 @@ let liveSig;
 function drawLive() {
   if ($("home").hidden) return;
   const ms = openMatches().slice(0, 6), sig = ms.map(m => m[0] + !!m[1].startAt).join() + "|";
-  if (sig === liveSig) return; liveSig = sig;
+  if (sig === liveSig) return; liveSig = sig; $("liveN").textContent = ms.length ? `（${ms.length}）` : "";
   $("live").replaceChildren(...(ms.length ? ms.map(([id, m]) => {
     const b = h("button"), T = parse(m.topic), s = h("span", "", T.q + (T.two ? ` ${T.pro} or ${T.con}` : "")); s.append(h("small", "", `${m.pro} 対 ${m.con}・${m.startAt ? "試合中" : "ジャッジ募集中"}`));
     b.append(s, h("b", "", "ジャッジする")); b.onclick = () => judge(id); return b;
@@ -769,8 +913,8 @@ function enter(id, key, bot, seat) {
       g.role = r.a.uid === me ? "a" : r.b.uid === me ? "b" : "j";
       if (g.role === "j" && !g.pres) { toast("ジャッジの席がありません"); return home(); }
       if (g.role !== "j") { g.pres = `rooms/${id}/online/${me}`; db.gone(g.pres).catch(() => {}); db.update({ [g.pres]: true }).catch(() => {}); }
-      const s = x => (g.role !== "j" && (r.aSide === x) === (g.role === "a") ? "あなた・" : "") + (r.aSide === x ? r.a : r.b).name;
-      $("nPro").textContent = s("pro"); $("nCon").textContent = s("con"); const T = parse(r.topic); $("odai").textContent = T.q; $("kind").textContent = T.two ? "究極の二択" : "賛成か反対か";
+      cards(g);
+      const T = parse(r.topic); $("odai").textContent = T.q; $("kind").textContent = T.two ? "究極の二択" : "賛成か反対か";
       for (const [i, k] of [["lPro", "pro"], ["lCon", "con"]]) { $(i).textContent = T[k]; $(i).className = T[k].length > 4 ? "long" : ""; }
     }
     drawLog(); tick();
@@ -781,6 +925,22 @@ const sideOf = (r, who) => who === "a" ? r.aSide : r.aSide === "pro" ? "con" : "
 function parse(t) { const [q, a, b] = t.split("｜"); return b ? { q, pro: a, con: b, two: true } : { q: t, pro: "賛成", con: "反対", two: false }; }
 const sideName = (t, side) => { const p = parse(t); return p.two ? `「${p[side]}」派` : p[side] + "側"; };
 
+// 名前・戦績のカード（上の帯と、開始前の大きいカード）
+function cards(g) {
+  const { r } = g, put = () => {
+    for (const [x, k, m] of [["pro", "nPro", "mPro"], ["con", "nCon", "mCon"]]) {
+      const w = r.aSide === x ? "a" : "b", p = g.pf?.[w], t = h("div"), sm = h("small", "", p ? recText(p, g.id, true) : "");
+      $(m).textContent = r[w].name; t.append(sm, fire(p, g.id));
+      const av = avatar(p, 38); if (g.role === w) av.classList.add("my"); $(k).replaceChildren(av, t);
+    }
+    const d = $("duel"); if (d) d.replaceChildren(...["pro", "con"].map(x => {
+      const w = r.aSide === x ? "a" : "b", p = g.pf?.[w], e = h("div"); e.append(avatar(p, 64), h("b", "", r[w].name), h("span", "", p ? recText(p, g.id) : ""), fire(p, g.id));
+      if (p?.msg && !bad(p.msg)) e.append(h("p", "", p.msg)); return e;
+    }));
+  };
+  g.pf = {}; g.putCards = put; put();
+  g.offs = ["a", "b"].map(w => db.on("profiles/" + r[w].uid, v => { g.pf[w] = v; if (g === G) put(); }));
+}
 function drawLog() {
   const { r } = G, ms = Object.entries(r.msgs || {}).sort((x, y) => x[1].at - y[1].at || (x[0] < y[0] ? -1 : 1));
   const sig = ms.map(m => m[0]).join(); if (sig === G.sig) return; G.sig = sig;
@@ -826,70 +986,66 @@ function tick() {
 
 function onPhase(ph) {
   if (["vote", "result"].includes(ph) && $("dlg").open) $("dlg").close("");
-  const { r, role } = G, P = $("panel"), dbt = role !== "j", mine = dbt && sideName(r.topic, sideOf(r, role));
+  const { r, role } = G, panel = $("panel"), dbt = role !== "j", mine = dbt && sideName(r.topic, sideOf(r, role));
   const can = ph === "debate" ? dbt : ph === "result";
-  $("form").hidden = ph !== "result" && !dbt; $("msg").disabled = $("bSend").disabled = !can;
+  $("form").hidden = (ph !== "result" && !dbt) || ["gather", "prep"].includes(ph); $("msg").disabled = $("bSend").disabled = !can;
   $("msg").placeholder = can ? (ph === "debate" ? (parse(r.topic).two ? "推す理由を送ろう" : `${mine}として主張しよう`) : "感想を送ろう") : ["gather", "prep"].includes(ph) ? "まもなく開始" : "投票が終わるまで待ってね";
-  P.replaceChildren();
+  panel.replaceChildren();
   if (ph === "gather") {
-    const sb = h("div", "seats"); sb.id = "seats"; sb.dataset.s = "?";
-    P.append(h("h2", "", "ジャッジを待っています"), h("p", "", "3人そろうか、時間になったら始まります。"), sb);
-    if (dbt && r.free) { const b = h("button", "", "いますぐ始める"); b.onclick = () => { G.goNow = true; b.disabled = true; }; P.append(b); }
+    const dl = h("div", "duel"); dl.id = "duel"; const sb = h("div", "seats"); sb.id = "seats"; sb.dataset.s = "?";
+    panel.append(h("h2", "", "ジャッジを待っています"), h("p", "", "3人そろうか、時間になったら始まります。"), sb, dl); G.putCards?.();
+    if (dbt && r.free) { const b = h("button", "", "いますぐ始める"); b.onclick = () => { G.goNow = true; b.disabled = true; }; b.style.marginBottom = "14px"; dl.before(b); }
   }
   if (ph === "prep" && dbt && !r.free && !r.charged?.[me]) {
     const g = G; claim(g.id, "charged").then(ok => { if (ok || g !== G || g.r.charged?.[me]) return; toast("トークンが足りないため、参加できませんでした"); db.update({ [`rooms/${g.id}/forfeit`]: me }).catch(() => {}); });
   }
-  if (ph === "prep") P.append(h("h2", "", dbt ? `あなたは${mine}` : "あなたはジャッジ"), h("p", "", dbt ? "10秒で作戦を考えよう。" : "終わったあと、説得力があったほうに投票してね。"));
+  if (ph === "prep") panel.append(h("h2", "", dbt ? `あなたは${mine}` : "あなたはジャッジ"), h("p", "", dbt ? "10秒で作戦を考えよう。" : "終わったあと、説得力があったほうに投票してね。"), Object.assign(h("div", "duel"), { id: "duel" })), G.putCards?.();
   if (ph === "debate" && dbt) $("msg").focus({ preventScroll: true });
   if (ph === "vote") {
-    if (dbt) P.append(h("h2", "", "そこまで！"), h("p", "", "ジャッジが投票しています。"));
+    if (dbt) panel.append(h("h2", "", "そこまで！"), h("p", "", "ジャッジが投票しています。"));
     else {
       const v = h("div", "vote"), g = G;
       for (const side of ["pro", "con"]) {
         const who = r.aSide === side ? "a" : "b", b = h("button", side[0], parse(r.topic)[side]);
         b.append(h("small", "", r[who].name)); b.setAttribute("aria-pressed", "false");
-        b.onclick = async () => { try { await db.update({ [`votes/${G.id}/${me}`]: who }); [...v.children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (r.free || g.paid) return toast("投票しました（時間内なら変えられます）");
-          g.paid = true; if (await claim(g.id, "paid")) toast("投票しました。トークンを1枚もらいました！"); else g.paid = false; } catch { toast("投票できませんでした"); } };
+        b.onclick = async () => { try { await db.update({ [`votes/${G.id}/${G.pres.split("/").pop()}`]: who }); [...v.children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (r.free || g.paid) return toast("投票しました（時間内なら変えられます）");
+          g.paid = true; if (await claim(g.id, "paid", true)) toast("投票しました。トークンを1枚もらいました！"); else g.paid = false; } catch { toast("投票できませんでした"); } };
         v.append(b);
       }
-      P.append(h("h2", "", "どっちに納得した？"), h("p", "", "自分の意見ではなく、話の説得力で選んでね。"), v);
+      panel.append(h("h2", "", "どっちに納得した？"), h("p", "", "自分の意見ではなく、話の説得力で選んでね。"), v);
     }
   }
   if (ph === "result") result(G);
-  $("mid").scrollTop = $("mid").scrollHeight;
+  $("mid").scrollTop = ["gather", "prep"].includes(ph) ? 0 : $("mid").scrollHeight;
 }
 
 async function result(g) {
-  const { r, role } = g, P = $("panel"); let win = null, v = {};
+  const { r, role } = g, P_ = $("panel"); let win = null;
   store("room", null, sessionStorage);
-  if (r.forfeit) {
-    win = r.forfeit === r.a.uid ? "b" : "a";
-    if (role !== "j" && !g.bot) db.update({ [`live/${g.key}/${g.id}`]: null }).catch(() => {});   // 一覧から外す
-    if (win === role && r.charged?.[me] && !r.paid?.[me]) claim(g.id, "paid").then(ok => ok && toast("使ったトークンが1枚戻りました"));
-  }
-  else {
-    P.replaceChildren(h("h2", "", "集計中…"));
-    await new Promise(z => setTimeout(z, 1200));
-    for (let i = 0; i < 3; i++) try { v = await db.get("votes/" + g.id) || {}; break; } catch { await new Promise(z => setTimeout(z, 1000)); }
+  if (!r.forfeit) { P_.replaceChildren(h("h2", "", "集計中…")); await new Promise(z => setTimeout(z, 1200)); }
+  const w = await decide(g.id, r); win = w === "d" ? null : w; const c = r.count || { a: 0, b: 0 };
+  if (role !== "j" && !g.bot) {
+    if (r.forfeit) db.update({ [`live/${g.key}/${g.id}`]: null }).catch(() => {});   // 一覧から外す
+    if (r.forfeit && win === role && r.charged?.[me] && !r.paid?.[me]) await claim(g.id, "paid").then(ok => ok && toast("使ったトークンが1枚戻りました"));
+    if (!r.free) await settle(g.id);
   }
   if (g !== G) return;
-  const vs = Object.values(v), c = { a: vs.filter(x => x === "a").length, b: vs.filter(x => x === "b").length };
-  if (!r.forfeit && c.a !== c.b) win = c.a > c.b ? "a" : "b";
   const box = [h("h2", "", win ? `${sideName(r.topic, sideOf(r, win))}の勝ち！` : "引き分け！")];
   if (r.forfeit) box.push(h("p", "", `${r[other(win)].name}さんが途中で退出しました。`));
-  else if (!vs.length) box.push(h("p", "", "今回は投票がありませんでした。"));
+  else if (!(c.a + c.b)) box.push(h("p", "", "今回は投票がありませんでした。"));
   else {
     const p = r.aSide === "pro" ? "a" : "b", s = h("div", "score"), x = h("i", "", c[p]), y = h("i", "", c[other(p)]);
     x.style.flex = c[p] || .001; y.style.flex = c[other(p)] || .001; s.append(x, y);
     box.push(h("p", "", win ? `${r[win].name}さん、おめでとう！` : "どちらもゆずらず！"), s);
   }
-  if (role !== "j" && !g.bot && r.startAt) {
-    const w = JSON.parse(store("rec") || "[0,0,0]"); w[win === role ? 0 : win ? 1 : 2]++; store("rec", JSON.stringify(w));
+  if (!g.bot && !r.free) {                    // 新しい戦績を出す
+    await new Promise(z => setTimeout(z, 1500)); if (g !== G) return;
+    const n = win && stats(g.pf?.[win]).s; if (n >= 2) { const e = h("p"); e.append(h("i", "fire", `${n}連勝！`)); box.splice(1, 0, e); }
   }
   const a = h("div", "acts"), again = h("button", "", role === "j" ? "次の試合をジャッジ" : "もう一戦"), bk = h("button", "sub", "ホームへ");
   again.onclick = () => { const id = g.id; if (g.bot) return bot(); home(); role === "j" ? judge() : play(); };
   bk.onclick = home; a.append(again, bk); box.push(a);
-  P.replaceChildren(...box); $("mid").scrollTop = $("mid").scrollHeight;
+  P_.replaceChildren(...box); $("mid").scrollTop = $("mid").scrollHeight;
 }
 
 async function send() {
@@ -902,7 +1058,7 @@ async function send() {
   catch { toast("送れませんでした（時間切れかも）"); }
 }
 function leaveQuiet() {
-  if (!G) return; G.off?.(); clearInterval(G.bt);
+  if (!G) return; G.off?.(); G.offs?.forEach(f => f()); clearInterval(G.bt);
   if (G.pres) db.update({ [G.pres]: null }).catch(() => {});
   store("room", null, sessionStorage); G = null;
 }
@@ -910,7 +1066,7 @@ function home() { leaveQuiet(); if ($("dlg").open) $("dlg").close(""); show("hom
 async function leave() {
   if (G?.r && G.role !== "j" && ["gather", "prep", "debate"].includes(G.ph)) {
     if (!await ask(G.ph === "gather" ? "相手が待っています。\n退出しますか？" : "いま退出すると負けになります。\n退出しますか？", "退出する")) return;
-    if (G?.r && G.ph !== "result") try { await db.update({ [`rooms/${G.id}/forfeit`]: me }); } catch {}
+    if (G?.r && G.ph !== "result") { const id = G.id; try { await db.update({ [`rooms/${id}/forfeit`]: me }); settle(id); } catch {} }
   }
   home();
 }
@@ -919,7 +1075,6 @@ async function report() {
   const text = Object.values(G.r.msgs || {}).sort((x, y) => x.at - y.at).map(m => `${m.name}[${m.uid}]: ${m.text}`).join("\n").slice(-4000);
   try { await db.update({ [`reports/${G.id}/${me}`]: { at: db.TS, topic: G.r.topic, log: text || "(発言なし)" } }); toast("通報しました"); } catch { toast("すでに通報済みか、送れませんでした"); }
 }
-function rec() { const [w, l, d] = JSON.parse(store("rec") || "[0,0,0]"); $("rec").textContent = w + l + d ? `あなたの戦績：${w}勝 ${l}敗 ${d}分` : ""; }
 
 /* ---------- おためし用ボット（Firebase接続前だけ） ---------- */
 async function bot() {
@@ -935,7 +1090,7 @@ async function bot() {
   g.bt = setInterval(() => {
     const ph = phase(g.r)[0];
     if (ph === "debate" && i < L.length && db.now() > next) { db.update({ [`${R}msgs/${db.key()}`]: { uid: "bot", name: "ボット", text: L[i++], at: db.TS } }); next = db.now() + 5000 + Math.random() * 5000; }
-    if (ph === "vote" && !voted) { voted = true; db.update({ [`votes/${id}`]: { j1: pick(["a", "b"]), j2: pick(["a", "b"]), j3: pick(["a", "b"]) } }); }
+    if (ph === "vote" && !voted) { voted = true; db.update({ [`votes/${id}`]: { 1: pick(["a", "b"]), 2: pick(["a", "b"]), 3: pick(["a", "b"]) } }); }
   }, 500);
 }
 
@@ -951,8 +1106,34 @@ setInterval(() => {
   setTimeout(() => { [$("bigL").textContent, $("bigR").textContent] = PAIRS[turn % PAIRS.length]; $("bigL").classList.remove("off"); $("bigR").classList.remove("off"); }, 350);
 }, 4000);
 
+/* ---------- スマホ：1画面表示、拡大なし、引っぱって更新なし ---------- */
+function sheet(id) {
+  document.querySelectorAll(".pane").forEach(e => e.classList.toggle("on", e.id === id));
+  $("sheet").classList.toggle("open", !!id); $("sheet").scrollTop = 0;
+}
+function passLabel() { const p = $("pass").value.trim(); $("cost").textContent = p ? `合言葉「${p.length > 6 ? p.slice(0, 6) + "…" : p}」` : "トークンを1枚使う"; }
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => sheet(b.dataset.s));
+$("shClose").onclick = $("shOk").onclick = () => { sheet(null); passLabel(); };
+for (const t of ["gesturestart", "gesturechange"]) document.addEventListener(t, e => e.preventDefault(), { passive: false });
+document.addEventListener("dblclick", e => e.preventDefault());
+let ty = 0;
+document.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (!e.cancelable) return; if (e.touches.length > 1) return e.preventDefault();
+  const dy = e.touches[0].clientY - ty;           // 下に引くと正
+  for (let x = e.target; x && x.nodeType === 1; x = x.parentElement) {
+    if (x.matches("input,select")) return;
+    if (x.scrollHeight > x.clientHeight + 1 && (x === document.scrollingElement || /auto|scroll/.test(getComputedStyle(x).overflowY)) &&
+      (dy > 0 ? x.scrollTop > 0 : x.scrollTop + x.clientHeight < x.scrollHeight - 1)) return;   // まだ動かせる部分は普通にスクロール
+  }
+  e.preventDefault();
+}, { passive: false });
+// キーボードが出ても、残り時間と入力欄が見えるようにする
+const vv = window.visualViewport;
+if (vv) { const fit = () => { $("room").style.height = innerWidth < 820 ? vv.height + "px" : ""; if (!$("room").hidden) { scrollTo(0, 0); $("mid").scrollTop = $("mid").scrollHeight; } }; vv.addEventListener("resize", fit); fit(); }
+
 /* ---------- 起動 ---------- */
-$("name").value = store("name") || ""; rec(); banner();
+$("name").value = store("name") || ""; banner();
 const go = document.querySelectorAll(".go button"); go.forEach(b => b.disabled = true);
 try {
   demo = !CONFIG.apiKey; db = demo ? localDb() : await firebaseDb(); me = db.uid;
@@ -963,9 +1144,9 @@ try {
   $("bLeave").onclick = leave; $("bReport").onclick = report;
   $("form").onsubmit = e => { e.preventDefault(); send(); };
   $("msg").onkeydown = e => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); };   // 変換確定では送らない
-  $("pass").oninput = () => { $("opts").hidden = !$("pass").value.trim(); };
+  $("pass").oninput = () => { passLabel(); $("opts").hidden = !$("pass").value.trim(); };
   $("pass").onchange = () => { liveSig = null; watchLive(); drawLive(); };
-  $("bAd").onclick = watchAd; watchTokens(); watchConn(); watchLive(); drawLive();
+  $("bAd").onclick = watchAd; watchTokens(); watchProfile(); watchConn(); $("bProf").onclick = openProf; watchLive(); drawLive();
   setInterval(() => { G ? tick() : drawLive(); }, 250);
   const back = store("room", undefined, sessionStorage);     // 再読み込みしたら試合に戻る
   if (back) { const [id, key] = back.split(" "), r = await db.get("rooms/" + id); const mine = r?.a?.uid === me || r?.b?.uid === me;
