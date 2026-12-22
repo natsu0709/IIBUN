@@ -780,7 +780,8 @@ try {
   const back = store("room", undefined, sessionStorage);     // 再読み込みしたら試合に戻る
   if (back) { const [id, key] = back.split(" "), r = await db.get("rooms/" + id); if (r?.startAt && phase(r)[0] !== "result") enter(id, key); else store("room", null, sessionStorage); }
 } catch (e) { console.error(e); $("live").replaceChildren(h("p", "note", "サーバーにつながりませんでした。時間をおいて開き直してね。")); }
-addEventListener("load", () => { if (window.BugReport) { $("bBug").hidden = false; $("bBug").onclick = () => window.BugReport.open(); } });
+const bugT = setInterval(() => { if (window.BugReport) { clearInterval(bugT); $("bBug").hidden = false; $("bBug").onclick = () => window.BugReport.open(); } }, 500);
+setTimeout(() => clearInterval(bugT), 15000);
 </script>
 </body>
 </html>
