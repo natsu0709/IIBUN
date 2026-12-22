@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>イイブン！ 賛否も二択も即席ディベート</title>
+<meta name="description" content="「賛成か反対か」と「究極の二択」。マッチした瞬間、お題と立場が決まる。制限時間内に文字だけで言い合って、ジャッジが勝敗を決めるディベートサイト。">
+<meta property="og:title" content="イイブン！ 賛否も二択も即席ディベート">
+<meta property="og:description" content="「賛成か反対か」も「究極の二択」も。お題と立場はその場で決定。制限時間内に文字だけで言い合おう。">
+<meta property="og:url" content="https://natsu0709.github.io/IIBUN/">
+<meta property="og:image" content="https://natsu0709.github.io/IIBUN/icon.png">
+<meta name="apple-mobile-web-app-title" content="イイブン！">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15151a);--ink:light-dark(#15151a,#f6f4ef);--sub:light-dark(#5c5c66,#aeaeb8);--line:light-dark(#dedee4,#34343e);--pro:#e23a1f;--con:#1a3fd0;--hot:#ffdc1f;--dis:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{word-break:auto-phrase;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:6px;padding:8px 20px;font-weight:900;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.sub{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.4;cursor:default}
+input,select{min-height:48px;width:100%;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;box-shadow:0 0 0 2px #15151a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ホーム */
+.stage{position:relative;color:#fff;background:linear-gradient(105deg,var(--pro) 50%,var(--con) 50.1%);overflow:hidden;padding:clamp(20px,4vw,44px) max(16px,5vw) clamp(28px,5vw,56px)}
+.stage .big{position:absolute;font:400 clamp(210px,46vw,560px)/1 var(--dis);opacity:.2;top:50%;translate:0 -54%;pointer-events:none;user-select:none;transition:opacity .35s}
+.stage .big.off{opacity:0}
+.stage .l{left:-.12em}.stage .r{right:-.12em}
+.stage>div{position:relative;max-width:1080px;margin:auto;text-align:center}
+h1{font:400 clamp(52px,12vw,120px)/1.05 var(--dis);margin:0}
+.stage p{margin:8px auto 24px;font-weight:700;max-width:30em}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:12px auto 0}
+.go button{min-height:72px;font-size:clamp(17px,3vw,21px);background:var(--hot);color:#15151a}
+.go #bJudge{background:#fff}
+.stage input{max-width:560px;display:block;margin:auto;background:#fff;color:#15151a;border-color:#fff;text-align:center;font-weight:700;font-size:18px}
+.stage input::placeholder{color:#6b6b74}
+#bBot{margin-top:14px}
+.kinds{background:var(--hot);color:#15151a;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px clamp(24px,5vw,64px);padding:24px max(16px,calc((100vw - 1080px)/2),5vw) 28px}
+.kinds h2{font-size:clamp(24px,4vw,34px);margin:0}.kinds p{margin:2px 0 10px;font-weight:700;min-height:1.6em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:#fff;text-align:center;border-radius:6px;overflow:hidden}
+.pair b{background:var(--pro);padding:12px 8px;display:grid;place-content:center;min-height:64px;line-height:1.3;font-weight:900;text-wrap:balance}.pair b+b{background:var(--con)}
+.wrap{max-width:1080px;margin:auto;padding:28px max(16px,5vw) 48px;display:grid;gap:36px}
+@media(min-width:820px){.wrap{grid-template-columns:1.2fr 1fr;gap:56px}}
+h2{font:400 24px/1.3 var(--dis);margin:0 0 12px}
+.live button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:inherit;border-radius:0;border-top:2px solid var(--line);padding:12px 0}
+.live button span{flex:1}.live button small{display:block;color:var(--sub);font-weight:500}
+.live button b{white-space:nowrap}
+.note{color:var(--sub);margin:0 0 8px;font-size:15px}
+label{display:block;font-weight:700;margin-top:12px}
+ol{margin:0;padding-left:1.3em}ol li{padding:4px 0}
+footer{padding:16px max(16px,5vw) 32px;color:var(--sub);font-size:14px;max-width:1080px;margin:auto}
+#demo{background:#15151a;color:#fff;padding:8px 16px;font-size:14px;font-weight:700;text-align:center}
+
+.odai small{display:inline-block;background:var(--hot);color:#15151a;border-radius:4px;padding:0 8px;margin-right:8px;font-size:13px;line-height:24px;vertical-align:.12em}
+/* 待機 */
+#wait{min-height:100%;display:grid;place-content:center;text-align:center;gap:20px;padding:24px;color:#fff;background:linear-gradient(105deg,var(--pro) 50%,var(--con) 50.1%)}
+#wait h2{font-size:clamp(28px,7vw,48px);margin:0}
+#wait button{justify-self:center}
+.dots{display:flex;justify-content:center;gap:14px}.dots i{width:20px;height:20px;border-radius:50%;background:var(--hot);animation:hop .9s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes hop{to{transform:translateY(-16px)}}
+
+/* 試合 */
+#room{height:100%;height:100dvh;display:flex;flex-direction:column}
+.top{color:#fff;background:linear-gradient(105deg,var(--pro) 50%,var(--con) 50.1%)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;max-width:900px;margin:auto;padding:10px 16px}
+.vs>div:last-child{text-align:right}
+.vs b{display:block;font:400 clamp(20px,5vw,30px)/1.1 var(--dis)}
+.vs b.long{font-size:clamp(14px,3.6vw,22px);line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.vs span{display:block;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#clock{font:400 clamp(28px,8vw,44px)/1 var(--dis);background:var(--hot);color:#15151a;padding:10px 12px 12px;border-radius:6px;min-width:3.1em;text-align:center;font-variant-numeric:tabular-nums}
+#clock.end{background:#fff;color:var(--pro)}
+.odai{background:var(--ink);color:var(--bg);padding:10px 16px;text-align:center;font-weight:900;font-size:clamp(17px,4vw,21px);line-height:1.4;overflow-wrap:anywhere}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:900px;width:100%;margin:auto;padding:4px 16px;font-size:14px;color:var(--sub);font-weight:700}
+.bar>div{display:flex}.bar button{background:none;color:inherit;padding:4px 8px;min-height:44px;font-size:14px;text-decoration:underline;white-space:nowrap}
+.mid{flex:1;overflow-y:auto;overscroll-behavior:contain;border-block:2px solid var(--line)}
+#log{max-width:900px;margin:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;align-self:flex-start;background:var(--pro);color:#fff;padding:8px 14px;border-radius:4px 16px 16px 16px;overflow-wrap:anywhere;font-weight:700}
+.m small{display:block;font-weight:500;font-size:13px;line-height:1.3}
+.m.con{align-self:flex-end;background:var(--con);border-radius:16px 4px 16px 16px}
+.m.j{align-self:center;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);border-radius:16px}
+.m.new{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.85)}}
+.sys{align-self:center;color:var(--sub);font-size:14px;font-weight:700;text-align:center}
+#panel{text-align:center;padding:16px}
+#panel h2{font-size:clamp(28px,7vw,46px);margin:0}
+#panel p{margin:4px 0 12px}
+.vote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
+.vote button{min-height:76px;color:#fff;font-size:18px;overflow-wrap:anywhere}
+.vote small{display:block;font-weight:500;font-size:14px}
+.vote .p{background:var(--pro)}.vote .c{background:var(--con)}
+.vote [aria-pressed=true]{box-shadow:0 0 0 5px var(--hot)}
+.score{display:flex;max-width:560px;margin:0 auto 14px;color:#fff;font:400 24px/52px var(--dis);border-radius:6px;overflow:hidden}
+.score i{font-style:normal;background:var(--pro);min-width:52px}.score i+i{background:var(--con)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#form{display:flex;gap:8px;max-width:900px;width:100%;margin:auto;padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+#form button{white-space:nowrap}
+
+dialog{border:0;border-radius:10px;padding:22px;max-width:min(400px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}dialog p{margin:0 0 16px;font-weight:700;white-space:pre-line}dialog div{display:flex;gap:10px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:88px;translate:-50% 0;background:var(--hot);color:#15151a;font-weight:900;padding:10px 18px;border-radius:6px;max-width:92vw;z-index:9}
+</style>
+</head>
+<body>
+<main id="home">
+  <div id="demo" hidden>おためし版です。Firebaseをつなぐと、ほかの人とマッチできます。</div>
+  <section class="stage"><span class="big l" id="bigL" aria-hidden="true">米</span><span class="big r" id="bigR" aria-hidden="true">麺</span>
+    <div>
+      <h1>イイブン！</h1>
+      <p>どっちの言い分が勝つ？ お題と立場は一瞬で決まる。<br>制限時間いっぱい、文字だけで言い合おう。</p>
+      <input id="name" maxlength="12" placeholder="ニックネーム（本名はNG）" aria-label="ニックネーム" autocomplete="off">
+      <div class="go"><button id="bPlay">ディベートする</button><button id="bJudge">ジャッジする</button></div>
+      <button id="bBot" class="sub" hidden>ボット相手に流れを試す</button>
+    </div>
+  </section>
+  <section class="kinds" aria-label="お題は2種類">
+    <div><h2>賛成か反対か</h2><p id="k1q">エスカレーターは歩かず立つべきだ</p><div class="pair"><b>賛成</b><b>反対</b></div></div>
+    <div><h2>究極の二択</h2><p id="k2q">無人島に持っていくなら？</p><div class="pair"><b id="k2a">ナイフ</b><b id="k2b">ライター</b></div></div>
+  </section>
+  <div class="wrap">
+    <section>
+      <h2>いま行われている試合</h2>
+      <div class="live" id="live"></div>
+      <h2 style="margin-top:36px">友だちと遊ぶ</h2>
+      <p class="note">同じ合言葉を入れた人だけでマッチします。空欄なら全国ランダム。</p>
+      <label for="pass">合言葉</label><input id="pass" maxlength="20" autocomplete="off">
+      <div id="opts" hidden>
+        <label for="dur">制限時間</label><select id="dur"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option></select>
+        <label for="own">お題（空欄ならおまかせ）</label><input id="own" maxlength="34" placeholder="例：無人島に持っていくなら？" autocomplete="off">
+        <label for="ownA">二択にするなら、選択肢を2つ</label><div style="display:flex;gap:8px"><input id="ownA" maxlength="12" placeholder="例：ナイフ" autocomplete="off"><input id="ownB" maxlength="12" placeholder="例：ライター" aria-label="選択肢の2つ目" autocomplete="off"></div>
+        <p class="note" style="margin-top:8px">時間とお題は、先に待っていた人の設定になります。</p>
+      </div>
+    </section>
+    <section>
+      <h2>あそびかた</h2>
+      <ol>
+        <li>2人がマッチすると、お題と立場がランダムで決まる。「賛成か反対か」と「究極の二択」の2種類</li>
+        <li>10秒の作戦タイムのあと、3分間のディベート開始</li>
+        <li>順番はなし。思いついたらどんどん送ってOK</li>
+        <li>終わったら、ジャッジが20秒で「説得力があったほう」に投票</li>
+        <li>結果発表のあとは、ジャッジもまざって感想戦</li>
+      </ol>
+      <h2 style="margin-top:36px">おやくそく</h2>
+      <p class="note" style="font-size:16px">反論するのは意見に対してだけ。悪口や、本名・住所・連絡先などの書き込みは禁止です。立場はランダムなので、本人の本当の考えとはかぎりません。</p>
+      <p id="rec" style="font-weight:900"></p>
+    </section>
+  </div>
+  <footer><button id="bBug" class="sub" hidden>バグを報告する</button></footer>
+</main>
+
+<main id="wait" hidden>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2 id="wTitle"></h2><div id="wText"></div><div id="wEx" style="min-height:3.2em;font-weight:900"></div>
+  <button id="bCancel">やめる</button>
+</main>
+
+<main id="room" hidden>
+  <div class="top"><div class="vs"><div><b id="lPro"></b><span id="nPro"></span></div><div id="clock" role="timer">0:00</div><div><b id="lCon"></b><span id="nCon"></span></div></div></div>
+  <div class="odai"><small id="kind"></small><span id="odai"></span></div>
+  <div class="bar"><span id="stat"></span><div><button id="bReport">通報</button><button id="bLeave">退出</button></div></div>
+  <div class="mid" id="mid"><div id="log" role="log" aria-live="polite"></div><div id="panel"></div></div>
+  <form id="form"><input id="msg" maxlength="200" autocomplete="off" aria-label="メッセージ" enterkeyhint="send"><button id="bSend">送信</button></form>
+</main>
+
+<dialog id="dlg"><p id="dText"></p><div><button id="dNo" class="sub">やめる</button><button id="dYes">OK</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<!-- NATSU.WORKS 共通のバグ報告（natsu0709.github.io 配下で公開したときだけ動く） -->
+<script type="module" src="/bugreport.js?game=イイブン！&button=0"></script>
+
+<script type="module">
+/* ============ ここに Firebase の設定を貼る ============ */
+const CONFIG = {
+  apiKey: "AIzaSyBjTFC2vj15e_I-pTYvdSGCoAL9nZv52fA",
+  authDomain: "iibun-bc01c.firebaseapp.com",
+  databaseURL: "https://iibun-bc01c-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "iibun-bc01c",
+  appId: "1:902373882028:web:6b7f5fe6860a6659a30709"
+};
+/* ===================================================== */
+
+const PREP = 10, VOTE = 20;            // 秒。変えるときは database.rules.json も合わせる
+const STALE = 20000, HOUR = 3600000;
+const TOPICS = `きのこの山よりたけのこの里のほうがおいしい
+目玉焼きには醤油が一番合う
+唐揚げにレモンは最初からかけてよい
+旅行は計画を立てないほうが楽しい
+夏より冬のほうが過ごしやすい
+犬より猫のほうが飼いやすい
+朝型の生活は夜型より優れている
+映画は字幕より吹き替えで観るべきだ
+漫画は紙より電子書籍で読むべきだ
+デート代は割り勘にするべきだ
+LINEの返信は早いほうがいい
+既読スルーは失礼だ
+学校の宿題は廃止するべきだ
+制服は私服より良い
+大学の授業はすべてオンラインでよい
+テストは持ち込み自由にするべきだ
+小学生にスマホを持たせるべきだ
+SNSは実名制にするべきだ
+AIが描いた絵も芸術である
+AIと友だちになれる
+ゲームは勉強の役に立つ
+ゲームの攻略サイトは見ないほうが楽しい
+ガチャは楽しい文化である
+eスポーツはスポーツである
+ネタバレは作品の面白さを損なわない
+推しは複数いてもよい
+一人カラオケは大人数のカラオケより楽しい
+都会より田舎に住むほうが幸せだ
+お金で幸せは買える
+現金はもうなくしてよい
+週休3日制にするべきだ
+会議はすべてチャットでよい
+努力は才能に勝る
+嘘も方便である
+男女の友情は成立する
+初デートに映画館はアリだ
+サプライズは事前に知らせるべきだ
+宇宙人は存在する
+タイムマシンができたら過去より未来に行くべきだ
+生まれ変わるなら人間がいい
+ドラえもんの道具で一番欲しいのは「どこでもドア」だ
+おにぎりの具は鮭が最強だ
+カレーは2日目のほうがおいしい
+パイナップルは酢豚に入れるべきだ
+コンビニは24時間営業でなくてよい
+エスカレーターは歩かず立つべきだ
+たい焼きは頭から食べるべきだ
+ポテトは細いほうがおいしい
+つぶあんよりこしあんのほうがおいしい
+ピザにパイナップルはアリだ
+お寿司は最初にサーモンを食べるべきだ
+ラーメンのスープは飲み干すべきだ
+焼き鳥は串から外さず食べるべきだ
+お好み焼きはおかずになる
+バナナはおやつに入る
+朝ごはんは毎日食べるべきだ
+お風呂は夜より朝に入るほうがいい
+休日は家で過ごすのが一番だ
+傘は折りたたみだけで十分だ
+部屋は散らかっているほうが落ち着く
+目覚ましは何個もかけるべきだ
+貯金より経験にお金を使うべきだ
+高い物を長く使うほうが安物を買い替えるより得だ
+友だちは少ないほうがいい
+親友に恋人の愚痴を言ってもよい
+恋人のスマホは見てもよい
+遠距離恋愛は続く
+告白は直接会ってするべきだ
+付き合う前に手をつなぐのはアリだ
+元恋人と友だちに戻れる
+記念日は毎月祝うべきだ
+結婚式は挙げなくてよい
+恋人とは趣味が同じほうがいい
+愛はお金に勝る
+グループ通話は突然かけてもよい
+スタンプだけの返信は失礼だ
+写真は加工してから投稿するべきだ
+動画は倍速で観てもよい
+漫画の実写化は歓迎するべきだ
+アニメはサブスクで一気見するべきだ
+主人公よりライバルのほうが魅力的だ
+バッドエンドの物語のほうが心に残る
+ゲームは難しいほうが面白い
+レベル上げは楽しい
+ゲームは1日1時間で十分だ
+オンラインゲームの友だちは本当の友だちだ
+課金は立派な趣味である
+宿題にAIを使ってもよい
+手書きの文字は必要なくなる
+大学生はアルバイトをするべきだ
+サークルには入るべきだ
+授業は前の席で受けるべきだ
+卒業アルバムは必要だ
+運動会は必要だ
+修学旅行の行き先は生徒が決めるべきだ
+校則はなくてもよい
+学校に昼寝の時間を作るべきだ
+飲み会は強制参加でなければ楽しい
+仕事中に音楽を聴いてもよい
+ロボットに家事を全部任せるべきだ
+電車の中で化粧をしてもよい
+エレベーターの「閉」ボタンは押すべきだ
+行列に並んでまで食べる価値はある
+占いは信じたほうが得だ
+幽霊は存在する
+地球に来た宇宙人とは仲良くなれる
+桃太郎は鬼を退治しすぎである
+浦島太郎は玉手箱を開けて正解だった
+うさぎとカメなら、うさぎのほうが友だちにしたい
+シンデレラは運が良かっただけだ
+サンタの正体は子どもに教えなくてよい`.split("\n");
+// 究極の二択：「質問｜選択肢A｜選択肢B」（全部で60文字まで）
+const CHOICES = `一生どちらかしか食べられないなら？｜お米｜麺
+一生どちらかを禁止されるなら？｜お風呂｜歯みがき
+手に入るなら？｜空を飛ぶ力｜透明になる力
+手に入るなら？｜時を止める力｜心を読む力
+行けるなら？｜100年前の過去｜100年後の未来
+もらえるなら？｜今すぐ1億円｜毎月30万円を一生
+無人島に持っていくなら？｜ナイフ｜ライター
+無人島で一緒に暮らすなら？｜頼れる嫌いな人｜頼れない親友
+一生続くなら？｜真夏｜真冬
+生まれ変わるなら？｜大富豪の飼い猫｜ふつうの人間
+なるなら？｜貧乏な天才｜お金持ちの凡人
+失うなら？｜スマホ｜友だち全員の連絡先
+1年間手放すなら？｜スマホ｜甘いもの
+一生使えないなら？｜エアコン｜インターネット
+住むなら？｜駅近の狭い部屋｜駅遠の広い部屋
+働くなら？｜好きな仕事で低収入｜嫌いな仕事で高収入
+働くなら？｜週4日で10時間｜週5日で8時間
+上司にするなら？｜優しいけど無能｜怖いけど有能
+恋人にするなら？｜面白い人｜優しい人
+恋人にするなら？｜束縛が激しい人｜連絡をくれない人
+結婚するなら？｜料理上手な人｜掃除上手な人
+選ぶなら？｜愛する人｜愛してくれる人
+知りたいのは？｜自分が死ぬ日｜自分が死ぬ理由
+消せるなら？｜黒歴史の記憶｜黒歴史を知る人の記憶
+見られたくないのは？｜検索履歴｜カメラロール
+全世界に公開されるなら？｜心の声｜LINEの全履歴
+戦うなら？｜馬サイズのアヒル1羽｜アヒルサイズの馬100頭
+ゾンビから逃げ込むなら？｜ショッピングモール｜学校
+ゾンビの世界で組むなら？｜足の速い臆病者｜足の遅い力持ち
+飼うなら？｜手のりサイズのゾウ｜ゾウサイズのハムスター
+話せるようになるなら？｜全世界の言語｜動物の言葉
+なれるなら？｜絶対に太らない体｜寝なくていい体
+毎日起きるなら？｜必ず寝坊する｜必ず忘れ物をする
+一生つきまとうなら？｜止まらないしゃっくり｜消えない足のしびれ
+常にこうなるなら？｜語尾が「ござる」｜移動が全部スキップ
+ずっと着るなら？｜着ぐるみ｜全身タイツ
+デートに着てこられるなら？｜全身金色の服｜小学校の体操服
+ゲームをするなら？｜神ストーリーでクソ操作｜神操作でクソストーリー
+一生遊ぶなら？｜1本の神ゲー｜100本の凡ゲー
+推しに会えるなら？｜1時間だけ2人きり｜毎月ライブ最前列
+推しがするなら？｜電撃引退｜電撃結婚
+記憶を消して楽しむなら？｜一番好きな漫画｜一番好きなゲーム
+主人公になるなら？｜異世界ファンタジー｜学園ラブコメ
+最後の晩餐にするなら？｜高級寿司｜母の手料理
+カレーに入れるなら？｜福神漬け｜らっきょう
+おでんの主役は？｜大根｜たまご
+朝ごはんは？｜ごはん派｜パン派
+お菓子の王様は？｜ポテトチップス｜チョコレート
+旅行するなら？｜海｜山
+テーマパークで並ぶなら？｜絶叫マシン3時間｜レストラン3時間
+一生飲めないなら？｜炭酸｜お茶
+一生食べられないなら？｜肉｜魚
+一生食べられないなら？｜アイス｜チョコ
+一生味が変わらないなら？｜全部カレー味｜全部いちご味
+一生使えないなら？｜箸｜スプーン
+どっちを食べる？｜カレー味の砂｜砂味のカレー
+毎食食べるなら？｜激辛料理｜味のしない料理
+鍋の締めは？｜雑炊｜うどん
+たこ焼きに合うのは？｜ソース｜だし
+アイスを食べるなら？｜カップ｜コーン
+パンを食べるなら？｜カレーパン｜メロンパン
+ハンバーガーのお供は？｜ポテト｜ナゲット
+手に入るなら？｜瞬間移動｜分身
+手に入るなら？｜未来予知｜過去改変
+手に入るなら？｜無限の体力｜無限の時間
+手に入るなら？｜最強の運｜最強の才能
+手に入るなら？｜3秒だけ無敵になる力｜3秒だけ時を戻す力
+もらえるなら？｜どこでも行ける財布｜何でも入るカバン
+代償を選ぶなら？｜飛べるけど時速3キロ｜透明だけど服は見える
+代償を選ぶなら？｜心が読めるけど止められない｜心が全部読まれる
+選ぶなら？｜10年若返る｜10億円もらう
+選ぶなら？｜確実な100万円｜50%で300万円
+選ぶなら？｜健康な80年｜波乱の200年
+選ぶなら？｜一生独身で大金持ち｜幸せな結婚で貧乏
+やり直すなら？｜小学生から｜高校生から
+戻れるなら？｜昨日｜10年前
+有名になるなら？｜歴史に残る悪役｜すぐ忘れられる英雄
+なるなら？｜目立つ2番手｜目立たない1番
+言われてうれしいのは？｜かっこいい｜面白い
+言われてつらいのは？｜つまらない人｜信用できない人
+恋人がするなら、まだ許せるのは？｜毎回遅刻する｜毎回ドタキャンする
+恋人にされてつらいのは？｜誕生日を忘れられる｜名前を間違えられる
+付き合うなら？｜めちゃくちゃ嫉妬する人｜まったく嫉妬しない人
+付き合うなら？｜年上｜年下
+告白するなら？｜電話｜手紙
+デートするなら？｜遊園地｜水族館
+初デートで困るのは？｜会話が続かない｜財布を忘れた
+振られるなら？｜はっきり言われる｜自然消滅
+友だちにするなら？｜毒舌な正直者｜優しいうそつき
+旅行に行くなら？｜予定びっしりの人｜全部ノープランの人
+ルームシェアするなら？｜片付けない人｜細かすぎる人
+バレたくないのは？｜寝言の内容｜ひとりごとの内容
+恥ずかしいのは？｜先生を「お母さん」と呼ぶ｜知らない人に手を振る
+困るのは？｜トイレの紙がない｜トイレの鍵が壊れた
+毎日続くなら？｜満員電車1時間｜徒歩1時間半
+一生聞こえるなら？｜蚊の羽音｜黒板をひっかく音
+一生はくなら？｜左右逆の靴｜濡れた靴下
+髪型にするなら？｜一生アフロ｜一生ちょんまげ
+一生この声なら？｜ヘリウム声｜超重低音
+毎回こうなるなら？｜笑うと踊る｜くしゃみで1m飛ぶ
+閉じ込められるなら？｜夜の学校｜夜の遊園地
+閉じ込められるなら？｜エレベーター｜観覧車
+部屋に出たら嫌なのは？｜ゴキブリ1匹｜幽霊1人
+一緒に暮らすなら？｜おしゃべりな幽霊｜無口な宇宙人
+飼うなら？｜小さいドラゴン｜しゃべる犬
+なるなら？｜空の王者ワシ｜海の王者シャチ
+戦いたくないのは？｜怒ったカンガルー｜怒ったガチョウ
+冒険に連れていくなら？｜回復だけの僧侶｜攻撃だけの戦士
+転生するなら？｜最強の村人｜最弱の魔王
+転生するなら？｜スライム｜伝説の剣
+デスゲームで組むなら？｜天才の裏切り者｜おバカな親友
+ゲームで失うなら？｜全セーブデータ｜全フレンド
+ガチャを引くなら？｜確率2倍の1回｜通常の10連
+消えたら困るのは？｜音楽｜漫画
+推しからもらうなら？｜直筆の手紙｜1分のビデオ通話
+推しに認知されるなら？｜変な人として｜名前だけ
+学校にあったらうれしいのは？｜仮眠室｜ゲームセンター
+なくなってほしいのは？｜月曜日｜早起き
+やりたくないのは？｜全校生徒の前で歌う｜全校生徒の前で滑る
+徹夜するなら？｜課題｜ゲーム
+テスト前日に起きたら困るのは？｜スマホ故障｜ノート紛失
+月に行くなら？｜片道で一番乗り｜往復で100番目
+住むなら？｜海の中の都市｜空の上の都市
+住むなら？｜魔法がある中世｜AIだらけの未来
+地球最後の日にするなら？｜いつも通り過ごす｜好き放題する`.split("\n");
+const newTopic = () => pick(Math.random() < .5 ? TOPICS : CHOICES);   // 賛否と二択が半々
+const NG = ["死ね","しね","殺す","ころす","きえろ","消えろ","ガイジ","キチガイ","ブス","デブ","レイプ"];
+
+const $ = i => document.getElementById(i);
+const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const store = (k, v, s = localStorage) => { try { if (v === undefined) return s.getItem("sanpi-" + k); v === null ? s.removeItem("sanpi-" + k) : s.setItem("sanpi-" + k, v); } catch { return null; } };
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const pick = a => a[Math.random() * a.length | 0];
+const other = s => s === "a" ? "b" : "a";
+let tt; const toast = x => { $("toast").textContent = x; $("toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => $("toast").hidden = true, 2600); };
+const ask = (x, yes = "OK") => new Promise(r => { $("dText").textContent = x; $("dYes").textContent = yes; const d = $("dlg"); d.returnValue = ""; $("dYes").onclick = () => d.close("y"); $("dNo").onclick = () => d.close(""); d.onclose = () => r(d.returnValue === "y"); d.showModal(); });
+const hash = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (const ch of s) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+
+/* ---------- データの置き場所（Firebase / おためし） ---------- */
+async function firebaseDb() {
+  const v = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+  const [A, U, D] = await Promise.all([import(v + "app.js"), import(v + "auth.js"), import(v + "database.js")]);
+  const app = A.initializeApp(CONFIG);
+  // ?test を付けて開くと、タブごとに別の人になる（1台で動作確認する用）
+  const per = new URLSearchParams(location.search).has("test") ? U.browserSessionPersistence : U.browserLocalPersistence;
+  const auth = U.initializeAuth(app, { persistence: per });
+  await auth.authStateReady();
+  const uid = (auth.currentUser || (await U.signInAnonymously(auth)).user).uid;
+  const db = D.getDatabase(app), R = p => D.ref(db, p);
+  let off = 0; D.onValue(R(".info/serverTimeOffset"), s => off = s.val() || 0);
+  return {
+    uid, TS: D.serverTimestamp(), now: () => Date.now() + off,
+    on: (p, f) => D.onValue(R(p), s => f(s.val()), e => console.warn(p, e.message)),
+    get: async p => (await D.get(R(p))).val(),
+    update: o => D.update(D.ref(db), o),
+    tx: (p, f) => D.runTransaction(R(p), f, { applyLocally: false }),
+    gone: p => D.onDisconnect(R(p)).remove(),
+    key: () => D.push(R("k")).key
+  };
+}
+function localDb() {
+  let mem = "{}"; const K = "sanpi-demo-db", TS = { ".sv": 1 }, subs = new Set(), gone = [];
+  const load = () => { try { return JSON.parse(localStorage.getItem(K) || "{}"); } catch { return JSON.parse(mem); } };
+  const save = t => { mem = JSON.stringify(t); try { localStorage.setItem(K, mem); } catch {} };
+  const at = (t, p) => p.split("/").reduce((o, k) => o?.[k], t) ?? null;
+  const fill = v => v && typeof v === "object" ? (v[".sv"] ? Date.now() : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))) : v;
+  const put = (t, p, v) => { const ks = p.split("/"), l = ks.pop(); let o = t; for (const k of ks) o = o[k] ??= {}; v === null ? delete o[l] : o[l] = fill(v); };
+  const fire = () => { const t = load(); for (const s of [...subs]) { const v = JSON.stringify(at(t, s.p)); if (v !== s.last) { s.last = v; s.f(JSON.parse(v)); } } };
+  const update = async o => { const t = load(); for (const p in o) put(t, p, o[p]); save(t); queueMicrotask(fire); };
+  addEventListener("storage", e => e.key === K && fire());
+  addEventListener("pagehide", () => { const t = load(); gone.forEach(p => put(t, p, null)); save(t); });
+  let uid = store("uid", undefined, sessionStorage); if (!uid) { uid = rid(); store("uid", uid, sessionStorage); }
+  return {
+    uid, TS, now: () => Date.now(), update,
+    on: (p, f) => { const s = { p, f }; subs.add(s); queueMicrotask(fire); return () => subs.delete(s); },
+    get: async p => at(load(), p),
+    tx: async (p, f) => { const v = f(at(load(), p)); if (v !== undefined) await update({ [p]: v }); },
+    gone: async p => { gone.push(p); }, key: rid
+  };
+}
+
+/* ---------- 状態 ---------- */
+let db, me, demo = false;
+let G = null;                // 参加中の試合 { id, key, r, role, ... }
+let stopWait = null, liveOff = null, liveKey = "", live = {};
+const show = v => { for (const i of ["home", "wait", "room"]) $(i).hidden = i !== v; scrollTo(0, 0); };
+const lobby = () => { const p = $("pass").value.trim().normalize("NFKC"); return p ? "p" + hash(p) : "all"; };
+const endsAt = r => r.startAt + (PREP + r.dur + VOTE) * 1000;
+function phase(r, now = db.now()) {
+  if (!r?.startAt) return ["wait", 0];
+  if (r.forfeit) return ["result", 0];
+  let t = r.startAt + PREP * 1000;
+  if (now < t) return ["prep", t - now];
+  if (now < (t += r.dur * 1000)) return ["debate", t - now];
+  if (now < (t += VOTE * 1000)) return ["vote", t - now];
+  return ["result", 0];
+}
+const myName = () => {
+  const n = $("name").value.trim() || "ななし" + (100 + Math.random() * 900 | 0);
+  if (bad(n)) { toast("そのニックネームは使えません"); return null; }
+  $("name").value = n; store("name", n); return n;
+};
+function bad(x) {
+  const s = x.normalize("NFKC").replace(/\s/g, "");
+  if (NG.some(w => s.includes(w))) return "その言葉は送れません";
+  if (/https?:|www\.|\.(com|jp|net)\b/i.test(s)) return "リンクは送れません";
+  if (/0\d{1,3}-?\d{2,4}-?\d{3,4}/.test(s) || /[\w.+-]+@[\w-]+\.\w/.test(s)) return "連絡先は送れません";
+  return "";
+}
+
+/* ---------- マッチング ---------- */
+function openWait(title, text, cancel) { $("wTitle").textContent = title; $("wText").textContent = text; stopWait = cancel; show("wait"); }
+
+async function play() {
+  const name = myName(); if (!name) return;
+  const f = i => $(i).value.replace(/｜/g, " ").trim(), oa = f("ownA"), ob = f("ownB"), key = lobby(), priv = key !== "all";
+  const own = f("own") && oa && ob ? [f("own"), oa, ob].join("｜") : f("own");
+  if (priv && !oa !== !ob) return toast("選択肢は2つとも入れてね");
+  if (priv && oa && !own) return toast("お題も入れてね");
+  if (priv && own && bad(own)) return toast("そのお題は使えません");
+  const room = db.key(), slot = `lobby/${key}`; let done = false, offs = [], beat;
+  const finish = () => { done = true; offs.forEach(f => f()); clearInterval(beat); };
+  openWait("相手を探しています", priv ? "同じ合言葉の人を待っています" : "だれかが来たらすぐ始まります", async () => {
+    finish(); show("home");
+    try { await db.tx(slot, c => c && c.uid === me ? null : c); await db.update({ [`rooms/${room}`]: null }); } catch {}
+  });
+  try {
+    const R = `rooms/${room}/`;
+    await db.update({ [R + "a"]: { uid: me, name }, [R + "topic"]: priv && own ? own : newTopic(), [R + "aSide"]: pick(["pro", "con"]), [R + "dur"]: priv ? +$("dur").value : 180 });
+    let got;
+    await db.tx(slot, c => { got = null; if (c && c.uid !== me && db.now() - c.ts < STALE) { got = c.room; return null; } return { uid: me, room, ts: db.now() }; });
+    if (done) return;
+    if (got) {                       // 先に待っていた人がいた
+      const r = await db.get(`rooms/${got}`);
+      await db.update({ [`rooms/${room}`]: null });
+      if (done) return;
+      if (!r?.a || r.b) { finish(); return play(); }
+      const n = side => (side === r.aSide ? r.a.name : name);
+      await db.update({ [`rooms/${got}/b`]: { uid: me, name }, [`rooms/${got}/startAt`]: db.TS,
+        [`live/${key}/${got}`]: { topic: r.topic, dur: r.dur, pro: n("pro"), con: n("con"), startAt: db.TS } });
+      finish(); return enter(got, key);
+    }
+    db.gone(`rooms/${room}`).catch(() => {});
+    let mine = true, lost = 0;       // 自分が待つ側
+    offs.push(db.on(slot, c => mine = c?.uid === me));
+    offs.push(db.on(`rooms/${room}/startAt`, s => { if (s && !done) { finish(); enter(room, key); } }));
+    beat = setInterval(() => {
+      if (mine) { lost = 0; db.tx(slot, c => c && c.uid === me ? { ...c, ts: db.now() } : c).catch(() => {}); }
+      else if (++lost > 2) { finish(); db.update({ [`rooms/${room}`]: null }).catch(() => {}); play(); }
+    }, 5000);
+  } catch (e) { console.warn(e); if (!done) { finish(); show("home"); toast("つながりませんでした。もう一度ためしてね"); } }
+}
+
+const openMatches = () => Object.entries(live || {}).filter(([, m]) => db.now() < endsAt(m) - 8000).sort((x, y) => y[1].startAt - x[1].startAt);
+function judge(id) {
+  if (!myName()) return;
+  const key = lobby(); watchLive();
+  if (typeof id === "string") return enter(id, key);
+  const go = () => { const m = openMatches().find(([i]) => i !== G?.last); if (m) { clearInterval(t); stopWait = null; enter(m[0], key); return true; } };
+  const t = setInterval(go, 1000);
+  openWait("試合を待っています", "始まったら自動で入ります", () => { clearInterval(t); show("home"); });
+  go();
+}
+function watchLive() {
+  const k = lobby(); if (liveOff && k === liveKey) return;
+  liveOff?.(); liveKey = k; live = {};
+  let cleaned = false;
+  liveOff = db.on("live/" + k, v => {
+    live = v || {}; drawLive();
+    if (!cleaned) { cleaned = true; const u = {};        // 1時間たった試合をお掃除
+      for (const [i, m] of Object.entries(live)) if (db.now() - m.startAt > HOUR) u[`live/${k}/${i}`] = u[`rooms/${i}`] = u[`votes/${i}`] = null;
+      if (Object.keys(u).length) db.update(u).catch(() => {}); }
+  });
+}
+let liveSig;
+function drawLive() {
+  if ($("home").hidden) return;
+  const ms = openMatches().slice(0, 6), sig = ms.map(m => m[0] + phase(m[1])[0]).join() + "|";
+  if (sig === liveSig) return; liveSig = sig;
+  $("live").replaceChildren(...(ms.length ? ms.map(([id, m]) => {
+    const b = h("button"), T = parse(m.topic), s = h("span", "", T.q + (T.two ? ` ${T.pro} or ${T.con}` : "")); s.append(h("small", "", `${m.pro} 対 ${m.con}`));
+    b.append(s, h("b", "", "ジャッジする")); b.onclick = () => judge(id); return b;
+  }) : [h("p", "note", "いまは試合がありません。「ジャッジする」を押しておくと、始まったときに自動で入れます。")]));
+}
+
+/* ---------- 試合 ---------- */
+function enter(id, key, bot) {
+  leaveQuiet(); show("room");
+  G = { id, key, bot, seen: new Set(), sig: "", ph: "", vote: null, votes: null, sent: 0, offline: 0 };
+  $("log").replaceChildren(); $("panel").replaceChildren(); $("msg").value = "";
+  if (!bot) store("room", id + " " + key, sessionStorage);
+  const g = G;
+  g.off = db.on("rooms/" + id, r => {
+    if (g !== G) return;
+    if (!r) { toast("この試合は終了しました"); return home(); }
+    if (!r.startAt || !r.b) return;
+    g.r = r;
+    if (!g.role) {
+      g.role = r.a.uid === me ? "a" : r.b.uid === me ? "b" : "j";
+      const p = `rooms/${id}/` + (g.role === "j" ? "judges/" : "online/") + me;
+      g.pres = p; db.gone(p).catch(() => {});
+      db.update({ [p]: g.role === "j" ? $("name").value : true }).catch(() => {});
+      const s = x => (g.role !== "j" && (r.aSide === x) === (g.role === "a") ? "あなた・" : "") + (r.aSide === x ? r.a : r.b).name;
+      $("nPro").textContent = s("pro"); $("nCon").textContent = s("con"); const T = parse(r.topic); $("odai").textContent = T.q; $("kind").textContent = T.two ? "究極の二択" : "賛成か反対か";
+      for (const [i, k] of [["lPro", "pro"], ["lCon", "con"]]) { $(i).textContent = T[k]; $(i).className = T[k].length > 4 ? "long" : ""; }
+    }
+    drawLog(); tick();
+  });
+}
+const sideOf = (r, who) => who === "a" ? r.aSide : r.aSide === "pro" ? "con" : "pro";
+// お題の文字列を { q: 質問, pro/con: 立場の名前, two: 二択かどうか } にする
+function parse(t) { const [q, a, b] = t.split("｜"); return b ? { q, pro: a, con: b, two: true } : { q: t, pro: "賛成", con: "反対", two: false }; }
+const sideName = (t, side) => { const p = parse(t); return p.two ? `「${p[side]}」派` : p[side] + "側"; };
+
+function drawLog() {
+  const { r } = G, ms = Object.entries(r.msgs || {}).sort((x, y) => x[1].at - y[1].at || (x[0] < y[0] ? -1 : 1));
+  const sig = ms.map(m => m[0]).join(); if (sig === G.sig) return; G.sig = sig;
+  const mid = $("mid"), low = mid.scrollHeight - mid.scrollTop - mid.clientHeight < 120;
+  $("log").replaceChildren(...ms.map(([k, m]) => {
+    const w = m.uid === r.a.uid ? "a" : m.uid === r.b.uid ? "b" : "j";
+    const e = h("div", "m " + (w === "j" ? "j" : sideOf(r, w)) + (G.seen.has(k) ? "" : " new"));
+    e.append(h("small", "", w === "j" ? m.name + "（ジャッジ）" : m.name), m.text); G.seen.add(k); return e;
+  }));
+  if (low || ms.at(-1)?.[1].uid === me) mid.scrollTop = mid.scrollHeight;
+}
+
+function tick() {
+  if (!G?.r) return;
+  const { r, role } = G, [ph, left] = phase(r), s = Math.ceil(left / 1000), dbt = role !== "j";
+  $("clock").textContent = ph === "result" ? "終了" : `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`;
+  $("clock").className = ph === "debate" && s <= 10 ? "end" : "";
+  const n = Object.keys(r.judges || {}).length;
+  $("stat").textContent = { prep: "作戦タイム", debate: "ディベート中", vote: "投票中", result: "感想戦" }[ph] + `・ジャッジ${n}人`;
+  if (ph !== G.ph) { G.ph = ph; onPhase(ph); }
+  // 相手の接続切れ
+  if (dbt && ph !== "result" && ph !== "vote") {
+    const foe = r[other(role)].uid;
+    G.offline = r.online?.[foe] ? 0 : G.offline || db.now();
+    if (G.offline && db.now() - G.offline > 15000 && !G.asked) {
+      G.asked = true;
+      ask("相手の接続が切れたみたいです。\n試合を終わりにしますか？（あなたの勝ちになります）", "終わりにする").then(y => {
+        if (!y) return setTimeout(() => { if (G) G.asked = false; }, 15000);
+        if (G?.r && !G.r.online?.[foe]) db.update({ [`rooms/${G.id}/forfeit`]: foe }).catch(() => {}); else toast("相手が戻ってきました！");
+      });
+    }
+  }
+}
+
+function onPhase(ph) {
+  const { r, role } = G, P = $("panel"), dbt = role !== "j", mine = dbt && sideName(r.topic, sideOf(r, role));
+  const can = ph === "debate" ? dbt : ph === "result";
+  $("form").hidden = ph !== "result" && !dbt; $("msg").disabled = $("bSend").disabled = !can;
+  $("msg").placeholder = can ? (ph === "debate" ? (parse(r.topic).two ? "推す理由を送ろう" : `${mine}として主張しよう`) : "感想を送ろう") : ph === "prep" ? "まもなく開始" : "投票が終わるまで待ってね";
+  P.replaceChildren();
+  if (ph === "prep") P.append(h("h2", "", dbt ? `あなたは${mine}` : "あなたはジャッジ"), h("p", "", dbt ? "10秒で作戦を考えよう。" : "終わったあと、説得力があったほうに投票してね。"));
+  if (ph === "debate" && dbt) $("msg").focus({ preventScroll: true });
+  if (ph === "vote") {
+    if (dbt) P.append(h("h2", "", "そこまで！"), h("p", "", "ジャッジが投票しています。"));
+    else {
+      const v = h("div", "vote");
+      for (const side of ["pro", "con"]) {
+        const who = r.aSide === side ? "a" : "b", b = h("button", side[0], parse(r.topic)[side]);
+        b.append(h("small", "", r[who].name)); b.setAttribute("aria-pressed", "false");
+        b.onclick = async () => { try { await db.update({ [`votes/${G.id}/${me}`]: who }); [...v.children].forEach(x => x.setAttribute("aria-pressed", x === b)); toast("投票しました（時間内なら変えられます）"); } catch { toast("投票できませんでした"); } };
+        v.append(b);
+      }
+      P.append(h("h2", "", "どっちに納得した？"), h("p", "", "自分の意見ではなく、話の説得力で選んでね。"), v);
+    }
+  }
+  if (ph === "result") result(G);
+  $("mid").scrollTop = $("mid").scrollHeight;
+}
+
+async function result(g) {
+  const { r, role } = g, P = $("panel"); let win = null, v = {};
+  store("room", null, sessionStorage);
+  if (r.forfeit) {
+    win = r.forfeit === r.a.uid ? "b" : "a";
+    if (role !== "j" && !g.bot) db.update({ [`live/${g.key}/${g.id}`]: null }).catch(() => {});   // 一覧から外す
+  }
+  else {
+    P.replaceChildren(h("h2", "", "集計中…"));
+    await new Promise(z => setTimeout(z, 1200));
+    for (let i = 0; i < 3; i++) try { v = await db.get("votes/" + g.id) || {}; break; } catch { await new Promise(z => setTimeout(z, 1000)); }
+  }
+  if (g !== G) return;
+  const vs = Object.values(v), c = { a: vs.filter(x => x === "a").length, b: vs.filter(x => x === "b").length };
+  if (!r.forfeit && c.a !== c.b) win = c.a > c.b ? "a" : "b";
+  const box = [h("h2", "", win ? `${sideName(r.topic, sideOf(r, win))}の勝ち！` : "引き分け！")];
+  if (r.forfeit) box.push(h("p", "", `${r[other(win)].name}さんが途中で退出しました。`));
+  else if (!vs.length) box.push(h("p", "", "今回は投票がありませんでした。"));
+  else {
+    const p = r.aSide === "pro" ? "a" : "b", s = h("div", "score"), x = h("i", "", c[p]), y = h("i", "", c[other(p)]);
+    x.style.flex = c[p] || .001; y.style.flex = c[other(p)] || .001; s.append(x, y);
+    box.push(h("p", "", win ? `${r[win].name}さん、おめでとう！` : "どちらもゆずらず！"), s);
+  }
+  if (role !== "j" && !g.bot) {
+    const w = JSON.parse(store("rec") || "[0,0,0]"); w[win === role ? 0 : win ? 1 : 2]++; store("rec", JSON.stringify(w));
+  }
+  const a = h("div", "acts"), again = h("button", "", role === "j" ? "次の試合をジャッジ" : "もう一戦"), bk = h("button", "sub", "ホームへ");
+  again.onclick = () => { const id = g.id; if (g.bot) return bot(); home(); role === "j" ? judge() : play(); };
+  bk.onclick = home; a.append(again, bk); box.push(a);
+  P.replaceChildren(...box); $("mid").scrollTop = $("mid").scrollHeight;
+}
+
+async function send() {
+  const x = $("msg").value.trim(); if (!x || !G?.r || $("msg").disabled) return;
+  const b = bad(x); if (b) return toast(b);
+  if (Date.now() - G.sent < 700) return toast("ちょっとだけ待ってね");
+  G.sent = Date.now(); $("msg").value = "";
+  const nm = G.role === "j" ? $("name").value : G.r[G.role].name;
+  try { await db.update({ [`rooms/${G.id}/msgs/${db.key()}`]: { uid: me, name: nm, text: x, at: db.TS } }); }
+  catch { toast("送れませんでした（時間切れかも）"); }
+}
+function leaveQuiet() {
+  if (!G) return; G.off?.(); clearInterval(G.bt);
+  if (G.pres) db.update({ [G.pres]: null }).catch(() => {});
+  store("room", null, sessionStorage); G = null;
+}
+function home() { leaveQuiet(); if ($("dlg").open) $("dlg").close(""); show("home"); liveSig = null; drawLive(); rec(); }
+async function leave() {
+  if (G?.r && G.role !== "j" && ["prep", "debate"].includes(G.ph)) {
+    if (!await ask("いま退出すると負けになります。\n退出しますか？", "退出する")) return;
+    if (G?.r && G.ph !== "result") try { await db.update({ [`rooms/${G.id}/forfeit`]: me }); } catch {}
+  }
+  home();
+}
+async function report() {
+  if (!G?.r || !await ask("この試合を運営に通報しますか？\n会話の内容もいっしょに送られます。", "通報する")) return;
+  const text = Object.values(G.r.msgs || {}).sort((x, y) => x.at - y.at).map(m => `${m.name}[${m.uid}]: ${m.text}`).join("\n").slice(-4000);
+  try { await db.update({ [`reports/${G.id}/${me}`]: { at: db.TS, topic: G.r.topic, log: text || "(発言なし)" } }); toast("通報しました"); } catch { toast("すでに通報済みか、送れませんでした"); }
+}
+function rec() { const [w, l, d] = JSON.parse(store("rec") || "[0,0,0]"); $("rec").textContent = w + l + d ? `あなたの戦績：${w}勝 ${l}敗 ${d}分` : ""; }
+
+/* ---------- おためし用ボット（Firebase接続前だけ） ---------- */
+async function bot() {
+  const name = myName(); if (!name) return;
+  const id = db.key(), R = `rooms/${id}/`, aSide = pick(["pro", "con"]);
+  const mine = aSide === "pro" ? "con" : "pro";
+  const topic = newTopic(), two = parse(topic).two;
+  const L = two ? [`私は${sideName(topic, mine)}です！これはゆずれません`, `そっちを選んだら、あとで後悔しませんか？`, `実際にそうなった場面を想像してみてください`, `それ、${parse(topic)[mine]}でも同じことができますよ`, `いいところだけ見て、困るところを見落としてませんか？`] : { pro: ["まず、このお題には賛成です。メリットのほうが大きいので！", "実際、そう感じてる人はけっこう多いと思います", "例外はあっても、全体で見れば賛成に傾きませんか？", "それは反対する理由としては弱い気がします", "デメリットは工夫で減らせますよね"],
+    con: ["私は反対です。言い切るのは無理があります！", "それって人によりませんか？", "具体的な根拠を教えてほしいです", "メリットだけ見て、デメリットを見落としてませんか？", "その理由だと、逆の立場でも同じことが言えますよ"] }[mine];
+  await db.update({ [`rooms/${id}`]: { a: { uid: me, name }, b: { uid: "bot", name: "ボット" }, topic, aSide, dur: 60, startAt: db.TS, online: { bot: true }, judges: { j1: "ボットA", j2: "ボットB", j3: "ボットC" } } });
+  enter(id, "bot", true);
+  let i = 0, next = db.now() + (PREP + 2) * 1000, voted = false; const g = G;
+  g.bt = setInterval(() => {
+    const ph = phase(g.r)[0];
+    if (ph === "debate" && i < L.length && db.now() > next) { db.update({ [`${R}msgs/${db.key()}`]: { uid: "bot", name: "ボット", text: L[i++], at: db.TS } }); next = db.now() + 5000 + Math.random() * 5000; }
+    if (ph === "vote" && !voted) { voted = true; db.update({ [`votes/${id}`]: { j1: pick(["a", "b"]), j2: pick(["a", "b"]), j3: pick(["a", "b"]) } }); }
+  }, 500);
+}
+
+/* ---------- トップと待機画面で、2種類のお題を順番に見せる ---------- */
+const PAIRS = ["米麺", "賛否", "海山", "猫犬", "金愛", "夏冬", "肉魚"]; let turn = 0;
+setInterval(() => {
+  if (document.hidden || !$("room").hidden) return;
+  turn++;
+  const a = pick(TOPICS), T = parse(pick(CHOICES));
+  $("wEx").replaceChildren(h("div", "", "お題の例"), turn % 2 ? `${T.q} ${T.pro} or ${T.con}` : a);
+  $("k1q").textContent = a; $("k2q").textContent = T.q; $("k2a").textContent = T.pro; $("k2b").textContent = T.con;
+  $("bigL").classList.add("off"); $("bigR").classList.add("off");
+  setTimeout(() => { [$("bigL").textContent, $("bigR").textContent] = PAIRS[turn % PAIRS.length]; $("bigL").classList.remove("off"); $("bigR").classList.remove("off"); }, 350);
+}, 4000);
+
+/* ---------- 起動 ---------- */
+$("name").value = store("name") || ""; rec();
+const go = document.querySelectorAll(".go button"); go.forEach(b => b.disabled = true);
+try {
+  demo = !CONFIG.apiKey; db = demo ? localDb() : await firebaseDb(); me = db.uid;
+  $("demo").hidden = $("bBot").hidden = !demo;
+  go.forEach(b => b.disabled = false);
+  $("bPlay").onclick = play; $("bJudge").onclick = () => judge(); $("bBot").onclick = bot;
+  $("bCancel").onclick = () => { const f = stopWait; stopWait = null; f?.(); };
+  $("bLeave").onclick = leave; $("bReport").onclick = report;
+  $("form").onsubmit = e => { e.preventDefault(); send(); };
+  $("msg").onkeydown = e => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); };   // 変換確定では送らない
+  $("pass").oninput = () => { $("opts").hidden = !$("pass").value.trim(); };
+  $("pass").onchange = () => { liveSig = null; watchLive(); drawLive(); };
+  watchLive(); drawLive();
+  setInterval(() => { G ? tick() : drawLive(); }, 250);
+  const back = store("room", undefined, sessionStorage);     // 再読み込みしたら試合に戻る
+  if (back) { const [id, key] = back.split(" "), r = await db.get("rooms/" + id); if (r?.startAt && phase(r)[0] !== "result") enter(id, key); else store("room", null, sessionStorage); }
+} catch (e) { console.error(e); $("live").replaceChildren(h("p", "note", "サーバーにつながりませんでした。時間をおいて開き直してね。")); }
+addEventListener("load", () => { if (window.BugReport) { $("bBug").hidden = false; $("bBug").onclick = () => window.BugReport.open(); } });
+</script>
+</body>
+</html>
