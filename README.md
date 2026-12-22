@@ -62,3 +62,24 @@
 - ルームマスターは最初に入った人。抜けたら、いちばん長くいる人に自動で交代
 - 赤と青に1人ずつは必要。3人以上なら審査員も1人以上。2人なら審査員なしで、投票時間もなく引き分け
 - 制限時間の選択肢は `DURS`。変えるときは `database.rules.json` の `party` の `dur` も合わせる
+
+## ログイン
+
+- はじめは全員ゲスト（Firebaseの匿名ログイン）で、名前は「ゲスト」固定。Googleでログインすると、同じデータのまま名前を決められる
+- ログインした人には称号「最古参」とフレーム「最古参の紋章」がつく
+- LINEログインを使うには：
+  1. [LINE Developers](https://developers.line.biz/) で「LINEログイン」のチャネルを作る
+  2. FirebaseのAuthenticationを「Identity Platform」にアップグレードする（OIDCのログインは月50人まで無料。それ以上は有料）
+  3. ログイン方法に OpenID Connect を追加。名前は `line`（IDが `oidc.line` になる）、発行元は `https://access.line.me`、チャネルIDとシークレットを入れる
+  4. LINE側のコールバックURLに `https://iibun-bc01c.firebaseapp.com/__/auth/handler` を入れて、チャネルを公開する
+  5. `index.html` の `LINE_LOGIN` を `true` にする
+
+## 称号とフレーム
+
+- `TITLES` と `FRAMES` に、条件・回数・名前を並べている。足すときは行を増やすだけ
+- 条件の数字はサーバーのルールが守っている。表示するときも、条件を満たしているものだけ出す
+
+## 画像アイコン
+
+- ログインした人だけ使える。128pxのJPEGに縮めて `pics` に保存（1枚12KBまで）
+- 不適切な画像があったら、コンソールで `pics/ユーザーID` を消す。その人に二度と使わせたくないときは `ban/ユーザーID` を `true` にする（IDは通報の記録に入っている）
